@@ -1,0 +1,35 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+model User {
+  id        Int      @id @default(autoincrement())
+  fullName  String
+  email     String   @unique
+  password  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Entry {
+  id          Int       @id @default(autoincrement())
+  title       String
+  type        String
+  director    String
+  budget      Float
+  location    String
+  duration    Int
+  yearTime    String
+  genre       String?
+  rating      Float?
+  releaseDate DateTime?
+  posterURL   String? // Add this field to store image URLs
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+
